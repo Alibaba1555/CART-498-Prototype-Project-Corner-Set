@@ -36,16 +36,26 @@
 }
 [data-palette="flyer"] .intro h1 {
   max-width:5ch; font-size:clamp(56px,6vw,86px); line-height:1.02;
-  color:var(--accent); text-shadow:3px 3px 0 var(--flyer-pink); transform:rotate(-2deg);
+  color:var(--accent); text-shadow:clamp(5px,.55vw,8px) clamp(5px,.45vw,7px) 0 var(--flyer-pink); transform:rotate(-2deg);
 }
 [data-palette="flyer"] .screen h2 {font-size:clamp(38px,6vw,52px); max-width:11ch; margin:14px 0 20px;}
 [data-palette="flyer"] :is(.eyebrow,.mode-bar,.tag,.metric-label) {font-family:"Courier New",monospace;font-weight:700;}
 [data-palette="flyer"] .app {border:2px solid var(--line);box-shadow:none;}
 [data-palette="flyer"] .app-header {border-bottom:4px solid var(--accent);}
-[data-palette="flyer"]:not([data-theme="night"]) .app-header .brand {background:#fffdf0;padding:5px 8px;transform:rotate(-2deg);}
-[data-palette="flyer"] .mode-bar {background:var(--accent);color:var(--flyer-ink);}
-[data-palette="flyer"] .mode-bar #connection {color:var(--flyer-ink);}
-[data-palette="flyer"] .map-heading {background:var(--flyer-ink);padding:7px 10px;transform:rotate(-3deg);border-left:4px solid var(--flyer-pink);}
+[data-palette="flyer"] .app-header .brand { transform:rotate(-2deg); }
+[data-palette="flyer"] .app-header .brand-logo { display:none; }
+[data-palette="flyer"] .app-header .brand::before {
+  content:"CORNER SET"; white-space:nowrap;
+  font:normal clamp(26px,5vw,36px)/1 var(--flyer-display);
+  letter-spacing:.025em; color:var(--accent); text-shadow:3px 3px 0 var(--flyer-pink);
+}
+[data-palette="flyer"] .app .mode-bar {
+  background:var(--flyer-ink); color:var(--text); font-size:11px;
+}
+[data-palette="flyer"] .map-home-active .mode-bar { padding-inline:8px; }
+[data-palette="flyer"] .mode-bar #connection { color:var(--accent); }
+[data-palette="flyer"] .corner-menu .corner-action:first-child { color:var(--flyer-ink); }
+[data-palette="flyer"] .map-heading {box-shadow:4px 4px 0 var(--flyer-pink);background:var(--flyer-ink);padding:7px 10px;transform:rotate(-3deg);border-left:4px solid var(--flyer-pink);}
 [data-palette="flyer"] .map-heading span {color:#fffdf0;}
 [data-palette="flyer"] .map-heading strong {font:900 18px var(--flyer-display);text-transform:uppercase;color:var(--accent);}
 [data-palette="flyer"] #profile .profile-identity {flex-direction:row-reverse;justify-content:space-between;padding:12px 0;border-block:2px solid var(--line);}
